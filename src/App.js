@@ -1,24 +1,25 @@
-import logo from './logo.svg';
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
+import DigitalClock from './Digitalclock/DigitalClock';
+import ProfileCard from './Digitalclock/ProfileCard/ProfileCard';
+import NavBar from './Digitalclock/ProfileCard/Section/NavBar';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+     <NavBar/>
+      <Routes>
+        <Route path="path1" element={<DigitalClock />}></Route>
+        <Route path="path2" element={<ProfileCard
+          name="Surya 365"
+          age="35"
+          Biodata="React developer from India"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdZx-GfEi_UYUUDPA9VrXnczRdqv2L9Oa86ECPZsDoCvNfa-LsYJYnaYLhhtjah2_k1NKKJ095pZEC2DcjDG8ShVBVw73kkuB4UxBiwQ&s=10"
+          alt="my photo"
+        />}></Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
